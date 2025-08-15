@@ -1,0 +1,74 @@
+@import "../../styles/variables";
+@import "../../styles/mixins";
+
+.nested-list {
+  background: white;
+  padding: $padding;
+  @include card;
+
+  .tree {
+    margin-left: 100;
+
+    .tree-node {
+      margin: 4px 0;
+
+      .tree-node-header {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+         .accordion-toggle {
+          background: none;
+          border: none;
+          cursor: pointer;
+          font-size: 14px;
+          padding: 0;
+          line-height: 1;
+          color: $primary-color;
+          padding: 0 4px;
+
+          &:hover {
+            color: darken($primary-color, 10%);
+          }
+        }
+      
+        .tree-node-label {
+          padding: 4px 100px 4px 100px; 
+          border: 1px solid #ddd;
+          border-radius: 4px;
+          background: white;
+          cursor: grab;
+        }
+
+        .tree-node-label:active {
+          cursor: grabbing;
+        }
+      }
+      .tree-children {
+        margin-left: 20px;
+        
+        .empty-drop-zone {
+          border: 2px dashed $border-color;
+          border-radius: 4px;
+          padding: 12px;
+          color: #888;
+          font-size: 12px;
+          text-align: center;
+          background-color: #fafafa;
+          transition: background-color 0.2s ease;
+          border: 1px dashed #aaa;
+          margin-top: 4px;
+
+          &.over {
+            background-color: lighten($primary-color, 40%);
+            color: $primary-color;
+          }
+        }
+      }
+    }
+
+    .dragging {
+      opacity: 0.5;
+    }
+  }
+}

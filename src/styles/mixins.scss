@@ -1,0 +1,5 @@
+@mixin card {
+  border: 1px solid $border-color;
+  border-radius: 4px;
+  padding: $padding;
+}
